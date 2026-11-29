@@ -16,7 +16,6 @@ interface PollutantItem {
   label: string;
   formula: string;
   value: number | null;
-  description: string;
 }
 
 export function AqiDashboard({
@@ -99,12 +98,12 @@ export function AqiDashboard({
   const stale = isSnapshotStale(snapshot.fetchedAt);
   const categoryStyle = AQI_CATEGORY_STYLES[snapshot.category.id];
   const pollutants: PollutantItem[] = [
-    { label: "PM2.5", formula: "Fine Particles", value: snapshot.pollutants.pm25, description: "Penetrates deep into lungs" },
-    { label: "PM10", formula: "Coarse Dust", value: snapshot.pollutants.pm10, description: "Road dust & smoke" },
-    { label: "NO2", formula: "Nitrogen Dioxide", value: snapshot.pollutants.no2, description: "Traffic & combustion gas" },
-    { label: "O3", formula: "Ground Ozone", value: snapshot.pollutants.o3, description: "Photochemical oxidant" },
-    { label: "SO2", formula: "Sulfur Dioxide", value: snapshot.pollutants.so2, description: "Coal/heavy fuel emission" },
-    { label: "CO", formula: "Carbon Monoxide", value: snapshot.pollutants.co, description: "Incomplete combustion" },
+    { label: "PM2.5", formula: "Fine Particles", value: snapshot.pollutants.pm25 },
+    { label: "PM10", formula: "Coarse Dust", value: snapshot.pollutants.pm10 },
+    { label: "NO2", formula: "Nitrogen Dioxide", value: snapshot.pollutants.no2 },
+    { label: "O3", formula: "Ground Ozone", value: snapshot.pollutants.o3 },
+    { label: "SO2", formula: "Sulfur Dioxide", value: snapshot.pollutants.so2 },
+    { label: "CO", formula: "Carbon Monoxide", value: snapshot.pollutants.co },
   ];
 
   return (

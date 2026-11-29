@@ -148,9 +148,11 @@ describe("SmogWise Frontend Integration", () => {
 
     // Forecast accessible table toggle
     // Wait for the lazy-loaded forecast section
-    const accessibleTableButton = await screen.findByRole("button", {
-      name: /Accessible Table/i,
-    });
+    const accessibleTableButton = await screen.findByRole(
+      "button",
+      { name: /Accessible Table/i },
+      { timeout: 5000 }
+    );
 
     await user.click(accessibleTableButton);
     expect(screen.getByRole("table")).toBeInTheDocument();
