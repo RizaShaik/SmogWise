@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import type { z } from "zod";
-import type { InMemoryRateLimiter } from "./rateLimit";
+import type { InMemoryRateLimiter } from "./rateLimit.js";
 
 export const MAX_JSON_BODY_BYTES = 32 * 1024;
 

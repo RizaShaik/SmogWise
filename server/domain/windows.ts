@@ -3,8 +3,8 @@ import type {
   RelativeLowerPollutionWindow,
   VentilationGuidance,
   VentilationStatus,
-} from "../../shared/schemas";
-import { classifyUsAqi } from "./aqi";
+} from "../../shared/schemas.js";
+import { classifyUsAqi } from "./aqi.js";
 
 export const INDOOR_SENSOR_DISCLAIMER =
   "No indoor air quality sensor is connected. Guidance below is derived solely from outdoor US EPA AQI readings and hourly forecast trends—not measured indoor pollutant levels.";

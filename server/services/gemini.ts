@@ -11,9 +11,9 @@ import {
   type ChatResponse,
   type HouseholdProfile,
   type PlanResponse,
-} from "../../shared/schemas";
-import { getServerConfig } from "../config/env";
-import { buildDeterministicPlan, formatHourLabel, MEDICAL_DISCLAIMER } from "../domain/fallbackPlan";
+} from "../../shared/schemas.js";
+import { getServerConfig } from "../config/env.js";
+import { buildDeterministicPlan, formatHourLabel, MEDICAL_DISCLAIMER } from "../domain/fallbackPlan.js";
 
 const STALE_AQI_THRESHOLD_MS = 2 * 60 * 60 * 1000;
 

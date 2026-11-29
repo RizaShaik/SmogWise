@@ -1,30 +1,30 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { z } from "zod";
-import { ChatRequestSchema, HealthResponseSchema, PlanRequestSchema } from "../../shared/schemas";
-import { getServerConfig } from "../config/env";
+import { ChatRequestSchema, HealthResponseSchema, PlanRequestSchema } from "../../shared/schemas.js";
+import { getServerConfig } from "../config/env.js";
 import {
   enforceMethod,
   enforceRateLimit,
   getQueryStringParam,
   parseJsonBody,
   sendError,
-} from "../middleware/http";
+} from "../middleware/http.js";
 import {
   aiEndpointRateLimiter,
   readEndpointRateLimiter,
   type InMemoryRateLimiter,
-} from "../middleware/rateLimit";
+} from "../middleware/rateLimit.js";
 import {
   fetchAqiSnapshot,
   searchLocations,
   UpstreamServiceError,
   type AqiProviderDeps,
-} from "../services/aqiProvider";
+} from "../services/aqiProvider.js";
 import {
   generateGroundedChatReply,
   generatePersonalizedPlan,
   type GeminiServiceDeps,
-} from "../services/gemini";
+} from "../services/gemini.js";
 
 const AqiQuerySchema = z.object({
   lat: z.coerce.number().min(-90).max(90),

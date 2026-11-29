@@ -6,20 +6,20 @@ import {
   type HourlyForecastPoint,
   type LocationPoint,
   type PollutantReadings,
-} from "../../shared/schemas";
+} from "../../shared/schemas.js";
 import {
   classifyUsAqi,
   identifyDominantPollutant,
   pm25ToUsAqi,
   POLLUTANT_UNITS_NOTE,
   US_AQI_STANDARD_LABEL,
-} from "../domain/aqi";
+} from "../domain/aqi.js";
 import {
   buildVentilationGuidance,
   findRelativelyLowerPollutionWindow,
-} from "../domain/windows";
-import { getServerConfig } from "../config/env";
-import { TtlCache } from "./cache";
+} from "../domain/windows.js";
+import { getServerConfig } from "../config/env.js";
+import { TtlCache } from "./cache.js";
 
 const OPEN_METEO_AQI_BASE = "https://air-quality-api.open-meteo.com/v1/air-quality";
 const OPEN_METEO_GEOCODE_BASE = "https://geocoding-api.open-meteo.com/v1/search";

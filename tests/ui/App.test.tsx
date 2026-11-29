@@ -140,14 +140,19 @@ describe("SmogWise Frontend Integration", () => {
     render(<App />);
 
     // Dashboard displays US EPA AQI and no-indoor-sensor disclaimer
-    expect(await screen.findByText("178")).toBeInTheDocument();
+    expect(await screen.findAllByText("178")).toHaveLength(2);
     expect(screen.getAllByText(/US EPA AQI/i).length).toBeGreaterThan(0);
     expect(
       screen.getByText(/No indoor air quality sensor is connected/i)
     ).toBeInTheDocument();
 
     // Forecast accessible table toggle
-    await user.click(screen.getByRole("button", { name: /Accessible Table/i }));
+    // Wait for the lazy-loaded forecast section
+    const accessibleTableButton = await screen.findByRole("button", {
+      name: /Accessible Table/i,
+    });
+
+    await user.click(accessibleTableButton);
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getAllByText(/Lower-pollution window/i).length).toBeGreaterThan(0);
 
@@ -159,7 +164,7 @@ describe("SmogWise Frontend Integration", () => {
     const resultBtn = within(resultsList).getByRole("button", { name: /Salt Lake City/i });
     await user.click(resultBtn);
 
-    expect(await screen.findByText("64")).toBeInTheDocument();
+    expect(await screen.findAllByText("64")).toHaveLength(2);
 
     // Household profile edit marks plan stale & Update Routine regenerates
     await user.click(screen.getByLabelText(/Children/i));
@@ -180,7 +185,9 @@ describe("SmogWise Frontend Integration", () => {
 
     // Open Gemini assistant drawer & ask starter prompt
     await user.click(screen.getByRole("button", { name: /Ask SmogWise/i }));
-    expect(screen.getByRole("dialog", { name: /SmogWise Assistant/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("dialog", { name: /SmogWise Assistant/i })
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /How should I plan my day today\?/i }));
     expect(
@@ -240,7 +247,7 @@ describe("SmogWise Frontend Integration", () => {
     expect(await screen.findByText(/Unable to Load Air Quality Data/i)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Retry/i }));
 
-    expect(await screen.findByText("178")).toBeInTheDocument();
+    expect(await screen.findAllByText("178")).toHaveLength(2);
     expect(await screen.findByText(/Planner temporarily unavailable/i)).toBeInTheDocument();
   });
 
@@ -288,7 +295,7 @@ describe("SmogWise Frontend Integration", () => {
 
     render(<App />);
 
-    expect(await screen.findByText("145")).toBeInTheDocument();
+    expect(await screen.findAllByText("145")).toHaveLength(2);
     expect(screen.getByText(/Readings are over 2 hours old/i)).toBeInTheDocument();
 
     const key = getTodayStorageKey(new Date(2026, 10, 28, 23, 55));

@@ -3,8 +3,8 @@ import type {
   HouseholdProfile,
   PlanResponse,
   RoutineSlot,
-} from "../../shared/schemas";
-import { calculateSustainableSwaps } from "./impact";
+} from "../../shared/schemas.js";
+import { calculateSustainableSwaps } from "./impact.js";
 
 export const MEDICAL_DISCLAIMER =
   "SmogWise provides general environmental information and public health guidance based on US EPA AQI thresholds. It is not medical advice; consult a healthcare professional for asthma, heart, or respiratory care plans.";

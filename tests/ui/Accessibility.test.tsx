@@ -91,11 +91,15 @@ describe("Accessibility checks (axe-core & keyboard/ARIA behavior)", () => {
     const { container } = render(<App initialLocation={snapshot.location} />);
 
     // Wait for dashboard & plan to render
-    expect(await screen.findByText("162")).toBeInTheDocument();
-    expect(await screen.findByText(/Daily Low-Emission & Protection Plan/i)).toBeInTheDocument();
+    expect(await screen.findAllByText("162")).toHaveLength(2);
+    expect(await screen.findAllByText(/Daily Low-Emission & Protection Plan/i)).toHaveLength(2);
 
     // Switch chart to Accessible Table so table semantics are also audited
-    await user.click(screen.getByRole("button", { name: /Accessible Table/i }));
+    const accessibleTableButton = await screen.findByRole("button", {
+      name: /Accessible Table/i,
+    });
+
+    await user.click(accessibleTableButton);
     expect(screen.getByRole("table")).toBeInTheDocument();
 
     const mainAudit = await axe.run(container, {
@@ -115,7 +119,9 @@ describe("Accessibility checks (axe-core & keyboard/ARIA behavior)", () => {
     // Open Assistant dialog and verify keyboard Escape closes and restores focus
     const trigger = screen.getByRole("button", { name: /Ask SmogWise/i });
     await user.click(trigger);
-    expect(screen.getByRole("dialog", { name: /SmogWise Assistant/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("dialog", { name: /SmogWise Assistant/i })
+    ).toBeInTheDocument();
 
     const dialogAudit = await axe.run(container, {
       rules: {

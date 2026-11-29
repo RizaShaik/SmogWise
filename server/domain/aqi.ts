@@ -1,4 +1,4 @@
-import type { AqiCategoryId, AqiCategoryMeta, PollutantReadings } from "../../shared/schemas";
+import type { AqiCategoryId, AqiCategoryMeta, PollutantReadings } from "../../shared/schemas.js";
 
 export const US_AQI_STANDARD_LABEL = "US EPA AQI (0–500 scale)";
 export const POLLUTANT_UNITS_NOTE =

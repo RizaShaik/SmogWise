@@ -2,7 +2,7 @@ import type {
   AqiSnapshot,
   HouseholdProfile,
   SustainableSwap,
-} from "../../shared/schemas";
+} from "../../shared/schemas.js";
 
 /**
  * Documented emission factors used for transparent, deterministic calculations:
