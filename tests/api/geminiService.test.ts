@@ -216,16 +216,28 @@ describe("Gemini grounded planner & chat service", () => {
         generateContent: vi.fn().mockRejectedValue(new Error("Service unavailable")),
       },
     };
+    const nowMs = Date.parse("2026-11-28T15:30:00.000Z");
+    const boundaryFallback = await generateGroundedChatReply(
+      {
+        message: "Is the air still unhealthy?",
+        history: [],
+        aqiSnapshot: makeSnapshot("2026-11-28T13:30:00.000Z"),
+        householdProfile: SAMPLE_PROFILE,
+      },
+      { client: failingClient, nowMs }
+    );
+    expect(boundaryFallback.reply).not.toContain("over 2 hours old");
+
     const staleFallback = await generateGroundedChatReply(
       {
         message: "Is the air still unhealthy?",
         history: [],
-        aqiSnapshot: makeSnapshot("2026-11-28T10:00:00.000Z"),
+        aqiSnapshot: makeSnapshot("2026-11-28T13:29:59.999Z"),
         householdProfile: SAMPLE_PROFILE,
       },
       {
         client: failingClient,
-        nowMs: Date.parse("2026-11-28T15:30:00.000Z"),
+        nowMs,
       }
     );
 

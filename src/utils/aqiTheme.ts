@@ -3,8 +3,6 @@ import type { AqiCategoryId, LocationPoint, VentilationStatus } from "@shared/sc
 export interface AqiCategoryStyle {
   badgeClass: string;
   panelClass: string;
-  accentHex: string;
-  shortTag: string;
   iconName: "check" | "info" | "alert" | "shield" | "octagon";
 }
 
@@ -12,43 +10,31 @@ export const AQI_CATEGORY_STYLES: Record<AqiCategoryId, AqiCategoryStyle> = {
   good: {
     badgeClass: "bg-emerald-50 text-emerald-900 border-emerald-300",
     panelClass: "border-emerald-200 bg-emerald-50/50",
-    accentHex: "#15803d",
-    shortTag: "Low Risk",
     iconName: "check",
   },
   moderate: {
     badgeClass: "bg-amber-50 text-amber-950 border-amber-300",
     panelClass: "border-amber-200 bg-amber-50/50",
-    accentHex: "#a16207",
-    shortTag: "Moderate",
     iconName: "info",
   },
   unhealthy_sensitive: {
     badgeClass: "bg-orange-50 text-orange-950 border-orange-300",
     panelClass: "border-orange-200 bg-orange-50/50",
-    accentHex: "#c2410c",
-    shortTag: "Sensitive Risk",
     iconName: "alert",
   },
   unhealthy: {
     badgeClass: "bg-red-50 text-red-950 border-red-300",
     panelClass: "border-red-200 bg-red-50/50",
-    accentHex: "#b91c1c",
-    shortTag: "Unhealthy",
     iconName: "shield",
   },
   very_unhealthy: {
     badgeClass: "bg-purple-50 text-purple-950 border-purple-300",
     panelClass: "border-purple-200 bg-purple-50/50",
-    accentHex: "#7e22ce",
-    shortTag: "Health Alert",
     iconName: "octagon",
   },
   hazardous: {
     badgeClass: "bg-rose-100 text-rose-950 border-rose-400",
     panelClass: "border-rose-300 bg-rose-50/70",
-    accentHex: "#881337",
-    shortTag: "Emergency",
     iconName: "octagon",
   },
 };

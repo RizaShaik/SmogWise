@@ -12,10 +12,9 @@ import {
   type HouseholdProfile,
   type PlanResponse,
 } from "../../shared/schemas.js";
+import { STALE_DATA_THRESHOLD_MS } from "../../shared/constants.js";
 import { getServerConfig } from "../config/env.js";
 import { buildDeterministicPlan, formatHourLabel, MEDICAL_DISCLAIMER } from "../domain/fallbackPlan.js";
-
-const STALE_AQI_THRESHOLD_MS = 2 * 60 * 60 * 1000;
 
 export interface GeminiClientLike {
   models: {
@@ -114,7 +113,7 @@ function buildGroundedContextSummary(
 ): { summaryText: string; isStale: boolean; freshnessNote: string } {
   const fetchedMs = Date.parse(snapshot.fetchedAt);
   const ageMs = Number.isFinite(fetchedMs) ? Math.max(0, nowMs - fetchedMs) : Number.POSITIVE_INFINITY;
-  const isStale = !Number.isFinite(fetchedMs) || ageMs > STALE_AQI_THRESHOLD_MS;
+  const isStale = !Number.isFinite(fetchedMs) || ageMs > STALE_DATA_THRESHOLD_MS;
 
   const freshnessNote = Number.isFinite(fetchedMs)
     ? isStale

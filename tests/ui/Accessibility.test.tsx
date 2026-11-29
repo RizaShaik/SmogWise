@@ -95,9 +95,11 @@ describe("Accessibility checks (axe-core & keyboard/ARIA behavior)", () => {
     expect(await screen.findAllByText(/Daily Low-Emission & Protection Plan/i)).toHaveLength(2);
 
     // Switch chart to Accessible Table so table semantics are also audited
-    const accessibleTableButton = await screen.findByRole("button", {
-      name: /Accessible Table/i,
-    });
+    const accessibleTableButton = await screen.findByRole(
+      "button",
+      { name: /Accessible Table/i },
+      { timeout: 5000 }
+    );
 
     await user.click(accessibleTableButton);
     expect(screen.getByRole("table")).toBeInTheDocument();

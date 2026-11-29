@@ -1,4 +1,4 @@
-export const STALE_THRESHOLD_MS = 2 * 60 * 60 * 1000;
+import { STALE_DATA_THRESHOLD_MS } from "@shared/constants";
 
 export function formatHourShort(isoTime: string): string {
   const match = /T(\d{2}):(\d{2})/.exec(isoTime);
@@ -32,7 +32,7 @@ export function formatTimestamp(isoString: string): string {
 export function isSnapshotStale(fetchedAt: string, nowMs = Date.now()): boolean {
   const ms = Date.parse(fetchedAt);
   if (!Number.isFinite(ms)) return true;
-  return nowMs - ms > STALE_THRESHOLD_MS;
+  return nowMs - ms > STALE_DATA_THRESHOLD_MS;
 }
 
 export function formatLocationLabel(location: {
