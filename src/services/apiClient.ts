@@ -30,6 +30,14 @@ export class ApiClientError extends Error {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
 async function requestJson<T>(
   url: string,
   schema: z.ZodType<T, z.ZodTypeDef, unknown>,
@@ -57,15 +65,14 @@ async function requestJson<T>(
   }
 
   if (!response.ok) {
-    const errObj =
-      payload && typeof payload === "object" && "error" in payload
-        ? (payload as { error?: { code?: string; message?: string; details?: string[] } }).error
-        : undefined;
+    const errObj = isRecord(payload) && isRecord(payload.error) ? payload.error : undefined;
     throw new ApiClientError(
       response.status,
-      errObj?.code ?? "HTTP_ERROR",
-      errObj?.message ?? `Request failed with HTTP ${response.status}.`,
-      errObj?.details
+      typeof errObj?.code === "string" ? errObj.code : "HTTP_ERROR",
+      typeof errObj?.message === "string"
+        ? errObj.message
+        : `Request failed with HTTP ${response.status}.`,
+      isStringArray(errObj?.details) ? errObj.details : undefined
     );
   }
 
