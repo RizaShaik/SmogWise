@@ -5,6 +5,7 @@ import { getServerConfig } from "../config/env.js";
 import {
   enforceMethod,
   enforceRateLimit,
+  formatZodIssueDetails,
   getQueryStringParam,
   parseJsonBody,
   sendError,
@@ -85,7 +86,7 @@ export async function handleGeocode(
     q: getQueryStringParam(req.query, "q") ?? "",
   });
   if (!parsed.success) {
-    const details = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+    const details = formatZodIssueDetails(parsed.error.issues);
     sendError(res, 400, "INVALID_QUERY", "Invalid location search query.", details);
     return;
   }
@@ -119,7 +120,7 @@ export async function handleAqi(
   });
 
   if (!parsed.success) {
-    const details = parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+    const details = formatZodIssueDetails(parsed.error.issues);
     sendError(res, 400, "INVALID_COORDINATES", "Invalid location coordinates or parameters.", details);
     return;
   }

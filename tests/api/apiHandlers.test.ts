@@ -144,6 +144,9 @@ describe("Serverless API handlers integration", () => {
     await handleAqi(invalid.req, invalid.res, { readLimiter });
     expect(invalid.statusCode).toBe(400);
     expect((invalid.body as { error: { code: string } }).error.code).toBe("INVALID_COORDINATES");
+    expect((invalid.body as { error: { details: string[] } }).error.details).toEqual([
+      "lat: Number must be less than or equal to 90",
+    ]);
   });
 
   it("GET /api/geocode validates queries and maps Open-Meteo errors safely", async () => {
@@ -152,6 +155,9 @@ describe("Serverless API handlers integration", () => {
     const shortQuery = createMockReqRes({ method: "GET", query: { q: "a" } });
     await handleGeocode(shortQuery.req, shortQuery.res, { readLimiter });
     expect(shortQuery.statusCode).toBe(400);
+    expect((shortQuery.body as { error: { details: string[] } }).error.details).toEqual([
+      "q: Query must be at least 2 characters.",
+    ]);
 
     const fetchOk = vi.fn().mockResolvedValue({
       ok: true,

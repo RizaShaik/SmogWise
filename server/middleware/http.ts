@@ -12,6 +12,10 @@ export interface ApiErrorBody {
   };
 }
 
+export function formatZodIssueDetails(issues: z.ZodIssue[]): string[] {
+  return issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`);
+}
+
 export function sendError(
   res: VercelResponse,
   statusCode: number,
